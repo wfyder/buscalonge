@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-pixelify), ui-monospace, monospace;
+}
+
+:root {
+  /* Paleta extraída dos slides Apresentação 1 - Narrativas (Agência Encruza) */
+  --bg-canvas: #020202;
+  --bg-surface: #0c0c0b;
+  --bg-card: #131311;
+  --bg-elevated: #1b1b18;
+
+  --text-primary: #fafafa;
+  --text-secondary: #b3b3aa;
+  --text-muted: #84847c;
+
+  --accent-yellow: #d7dc04;
+  --accent-yellow-ink: #020202;
+  --accent-red: #fe2f03;
+  --accent-lilac: #d47ce3;
+
+  --border-hairline: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  /* Curvas Emil Kowalski */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100svh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Previne zoom automático no iOS Safari ao focar em campos */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+/* Remove atraso de 300ms no toque */
+button,
+a,
+[role="button"],
+label[for] {
+  touch-action: manipulation;
+}
+
+/* Impede seleção acidental em controles, preservando seleção no texto editorial e histórias */
+button,
+[role="button"],
+.control-noselect {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-measure {
+  max-width: 65ch;
+}
+
+/* Feedback tátil imediato ao toque/clique */
+.pressable {
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Hover apenas em dispositivos com ponteiro fino */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition:
+      transform 200ms var(--ease-out),
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+
+  .hover-yellow:hover {
+    background-color: #e4e91c;
+  }
+
+  .hover-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .hover-card-photo:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.hover-card-photo img {
+  transition: transform 350ms var(--ease-out);
+}
+
+/* Eased gradient no hero para transição suave sem borda marcada */
+.hero-eased-gradient {
+  background: linear-gradient(
+    to bottom,
+    rgba(2, 2, 2, 0.88) 0%,
+    rgba(2, 2, 2, 0.68) 28%,
+    rgba(2, 2, 2, 0.72) 55%,
+    rgba(2, 2, 2, 0.92) 82%,
+    #020202 100%
+  );
+}
+
+/* Coreografia de entrada do Hero (Lead -> Support -> Decoration) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-lead {
+  animation: heroRise 550ms var(--ease-out) 0ms both;
+}
+
+.hero-support-1 {
+  animation: heroRise 500ms var(--ease-out) 70ms both;
+}
+
+.hero-support-2 {
+  animation: heroRise 500ms var(--ease-out) 120ms both;
+}
+
+.hero-decoration {
+  animation: heroFade 450ms var(--ease-out) 0ms both;
+}
+
+/* Carrossel horizontal nativo no celular */
+.editorial-rail {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.editorial-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.editorial-slide {
+  scroll-snap-align: start;
+}
+
+/* Botão hold-to-delete (painel de moderação) */
+.hold-delete-overlay {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 200ms var(--ease-out);
+}
+
+.hold-delete-btn:active:not(:disabled) .hold-delete-overlay,
+.hold-delete-btn[data-holding="true"]:not(:disabled) .hold-delete-overlay {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1200ms linear;
+}
+
+/* Entrada para elementos via @starting-style */
+.modal-panel {
+  transform-origin: center;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+@starting-style {
+  .modal-panel {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* Acessibilidade: reduzir movimento sem zerar compreensão */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-lead,
+  .hero-support-1,
+  .hero-support-2,
+  .hero-decoration {
+    animation: heroFade 200ms ease 0ms both;
+  }
+
+  .pressable:active:not(:disabled) {
+    transform: none;
+  }
+
+  .hover-card-photo img {
+    transition: none;
+  }
+
+  .modal-panel {
+    transition: opacity 180ms ease;
+  }
+}

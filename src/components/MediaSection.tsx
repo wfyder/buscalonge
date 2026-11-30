@@ -1,0 +1,162 @@
+"use client";
+
+import { useState } from "react";
+import { Clapperboard, ExternalLink, Play, Tv } from "lucide-react";
+import { toast } from "sonner";
+import { SITE_CONTENT } from "@/config/site-content";
+import { extractYoutubeId } from "@/lib/format";
+
+export function MediaSection() {
+  const [playerOpen, setPlayerOpen] = useState(false);
+
+  const youtubeId = extractYoutubeId(SITE_CONTENT.mesacast.youtubeUrl);
+  const documentaryUrl = SITE_CONTENT.documentary.url.trim();
+
+  const handleDocumentaryClick = () => {
+    if (!documentaryUrl) {
+      toast("O link do documentário será liberado na estreia de 02/12.");
+    }
+  };
+
+  return (
+    <section
+      id="mesacast-documentario"
+      aria-labelledby="midia-titulo"
+      className="border-b border-black/15 bg-[#D7DC04] text-[#020202]"
+    >
+      <div className="mx-auto w-full max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
+        <div className="mb-8 flex items-center justify-between text-xs sm:text-sm">
+          <span className="font-display text-[#020202]">{SITE_CONTENT.brandLabel}</span>
+          <span className="font-display tabular-nums text-[#020202]">
+            {SITE_CONTENT.mediaSectionNumber}
+          </span>
+        </div>
+
+        <h2
+          id="midia-titulo"
+          className="font-display text-[clamp(2rem,7vw,3.2rem)] leading-[0.98] font-bold text-[#020202]"
+        >
+          Uma história, diferentes formas de narrar.
+        </h2>
+
+        <div className="mt-8 grid gap-6 lg:grid-cols-12">
+          {/* Mesacast YouTube (Lite embed: só carrega iframe ao clicar) */}
+          <div className="overflow-hidden rounded-2xl border border-black/15 bg-[#020202] text-[#FAFAFA] lg:col-span-7">
+            <div className="flex items-center justify-between border-b border-white/12 px-5 py-3.5">
+              <div className="flex items-center gap-2.5">
+                <Tv className="h-4 w-4 text-[#D7DC04]" aria-hidden="true" />
+                <span className="font-display text-lg font-bold text-[#D7DC04]">
+                  MesaCast
+                </span>
+              </div>
+              <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-xs text-[#B3B3AA]">
+                YouTube
+              </span>
+            </div>
+
+            {youtubeId ? (
+              playerOpen ? (
+                <div className="aspect-video w-full bg-black">
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
+                    title="Mesacast — Buscar longe, lugares perto"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="h-full w-full border-0"
+                  />
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPlayerOpen(true)}
+                  className="pressable group relative block aspect-video w-full overflow-hidden bg-[#0C0C0B] text-left"
+                  aria-label="Reproduzir vídeo do Mesacast no YouTube"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
+                    alt="Capa do Mesacast no YouTube"
+                    className="h-full w-full object-cover opacity-80"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/45 p-4">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#D7DC04] text-[#020202] shadow-lg">
+                      <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
+                    </span>
+                    <span className="rounded-full bg-black/80 px-3.5 py-1 text-xs font-medium text-white">
+                      Toque para assistir ao Mesacast
+                    </span>
+                  </div>
+                </button>
+              )
+            ) : (
+              <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 bg-[#0C0C0B] px-6 text-center">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#D7DC04]/40 bg-[#D7DC04]/10 text-[#D7DC04]">
+                  <Play className="ml-0.5 h-6 w-6" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-display text-lg text-[#FAFAFA]">
+                    Mesacast no YouTube
+                  </p>
+                  <p className="mt-1 max-w-[38ch] text-sm text-[#B3B3AA]">
+                    O episódio em vídeo entra aqui assim que o link oficial for publicado.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            <p className="prose-measure px-5 py-4 text-sm leading-relaxed text-[#B3B3AA]">
+              {SITE_CONTENT.mesacast.description}
+            </p>
+          </div>
+
+          {/* Cartão do Documentário */}
+          <div className="flex flex-col justify-between rounded-2xl border border-black/15 bg-[#020202] p-6 text-[#FAFAFA] lg:col-span-5">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#FE2F03] px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase">
+                <Clapperboard className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Documentário</span>
+              </div>
+
+              <h3 className="font-display mt-5 text-3xl leading-none font-bold text-[#FAFAFA] sm:text-4xl">
+                {SITE_CONTENT.documentary.title}
+              </h3>
+
+              <p className="prose-measure mt-4 text-base leading-relaxed text-[#B3B3AA]">
+                {SITE_CONTENT.documentary.description}
+              </p>
+            </div>
+
+            <div className="mt-8 border-t border-white/12 pt-5">
+              {documentaryUrl ? (
+                <a
+                  href={documentaryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pressable hover-yellow inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#D7DC04] px-5 py-3 text-base font-bold text-[#020202]"
+                >
+                  <span>{SITE_CONTENT.documentary.buttonLabel}</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleDocumentaryClick}
+                  className="pressable hover-yellow inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#D7DC04] px-5 py-3 text-base font-bold text-[#020202]"
+                >
+                  <span>{SITE_CONTENT.documentary.buttonLabel}</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+              <p className="mt-2.5 text-center text-xs text-[#84847c]">
+                {documentaryUrl
+                  ? "Abre o documentário em uma nova aba."
+                  : "Disponível na estreia · 02/12"}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
