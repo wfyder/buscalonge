@@ -19,7 +19,11 @@ function getSigningSecret(): string {
   const explicit = process.env.ADMIN_SESSION_SECRET?.trim();
   if (explicit) return explicit;
 
-  const base = `${getAdminPassword() ?? "no-password"}:${process.env.SUPABASE_SERVICE_ROLE_KEY ?? "local-dev"}`;
+  const supabaseKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
+    process.env.SUPABASE_SECRET_KEY?.trim() ||
+    "local-dev";
+  const base = `${getAdminPassword() ?? "no-password"}:${supabaseKey}`;
   return crypto.createHash("sha256").update(base).digest("hex");
 }
 

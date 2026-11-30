@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { getSupabaseAdminClient, hasSupabaseServerConfig } from "./supabase";
+import { getSupabaseAdminClient, getSupabaseServerKey, hasSupabaseServerConfig } from "./supabase";
 import type { RelationType, StorageMode, Story, VisitOriginSummary, VisitStats } from "./types";
 import { sanitizeOrigin } from "./format";
 
@@ -17,11 +17,11 @@ let writeQueue: Promise<void> = Promise.resolve();
 
 function getStorageModeInternal(): StorageMode {
   const hasUrl = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL?.trim());
-  const hasServiceKey = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY?.trim());
+  const hasServiceKey = Boolean(getSupabaseServerKey());
 
   if (hasUrl && !hasServiceKey) {
     throw new Error(
-      "NEXT_PUBLIC_SUPABASE_URL está definida, mas SUPABASE_SERVICE_ROLE_KEY está ausente. Configure a chave service_role nas variáveis de ambiente."
+      "NEXT_PUBLIC_SUPABASE_URL está definida, mas SUPABASE_SERVICE_ROLE_KEY (ou SUPABASE_SECRET_KEY) está ausente. Configure a chave secreta nas variáveis de ambiente."
     );
   }
 
@@ -31,7 +31,7 @@ function getStorageModeInternal(): StorageMode {
 
   if (process.env.VERCEL_ENV === "production") {
     throw new Error(
-      "Variáveis do Supabase ausentes em produção. Configure NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY e SUPABASE_SERVICE_ROLE_KEY."
+      "Variáveis do Supabase ausentes em produção. Configure NEXT_PUBLIC_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY (ou SUPABASE_SECRET_KEY)."
     );
   }
 

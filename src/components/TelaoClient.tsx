@@ -66,11 +66,12 @@ export function TelaoClient({ initialStories }: TelaoClientProps) {
           .subscribe()
       : null;
 
+    const pollMs = supabase ? 5_000 : 4_000;
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") {
         void syncStories();
       }
-    }, 5_000);
+    }, pollMs);
 
     return () => {
       window.clearInterval(timer);

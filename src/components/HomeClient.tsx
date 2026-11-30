@@ -113,12 +113,13 @@ export function HomeClient({ initialStories, origin }: HomeClientProps) {
           .subscribe()
       : null;
 
-    // Sincronização silenciosa a cada 8s (cobre modo local e garante remoção imediata se RLS filtrar UPDATE)
+    // Sem Realtime no navegador faz polling rápido (4s); com Realtime mantém backup de 8s
+    const pollMs = supabase ? 8_000 : 4_000;
     const interval = window.setInterval(() => {
       if (document.visibilityState === "visible") {
         void syncStories();
       }
-    }, 8_000);
+    }, pollMs);
 
     return () => {
       window.clearInterval(interval);

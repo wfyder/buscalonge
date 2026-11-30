@@ -18,10 +18,10 @@ Site mobile-first do projeto transmídia **Buscar longe, lugares perto** (Agênc
 1. Crie um projeto gratuito no [Supabase](https://supabase.com/).
 2. No menu lateral, abra **SQL Editor** → **New query**.
 3. Copie e execute o conteúdo completo de `supabase/schema.sql`.
-4. Em **Project Settings → API**, copie:
+4. Em **Project Settings → API** (ou **API Keys**), copie:
    - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`
-   - `anon public` key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `service_role` key → `SUPABASE_SERVICE_ROLE_KEY`
+   - `service_role` ou `Secret key` (`sb_secret_...`) → `SUPABASE_SERVICE_ROLE_KEY` (ou `SUPABASE_SECRET_KEY`)
+   - *(Opcional, para WebSocket Realtime direto no navegador)* `anon public` ou `Publishable key` (`sb_publishable_...`) → `NEXT_PUBLIC_SUPABASE_ANON_KEY` (ou `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`). Sem ela, o mural sincroniza automaticamente a cada 4 segundos via `/api/stories`.
 
 ---
 
@@ -35,8 +35,8 @@ Site mobile-first do projeto transmídia **Buscar longe, lugares perto** (Agênc
 2. Acesse a [Vercel](https://vercel.com/), clique em **Add New → Project** e importe o repositório do GitHub.
 3. Em **Environment Variables**, cadastre:
    - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` (ou `SUPABASE_SECRET_KEY`)
+   - *(Opcional)* `NEXT_PUBLIC_SUPABASE_ANON_KEY` (ou `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`)
    - `ADMIN_PASSWORD` (defina uma senha forte para o painel `/admin`)
    - *(Opcional)* `REDIRECT_TARGET_URL` (só preencha se no futuro quiser redirecionar os QR Codes impressos para outro domínio)
 4. Clique em **Deploy**.

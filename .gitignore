@@ -9,10 +9,11 @@ next-env.d.ts
 # Local fallback storage
 .data/
 
-# Environment variables
+# Environment variables and secrets
 .env
 .env.local
 .env.*.local
+supabusca.txt
 
 # Raw presentation assets (converted assets live in public/editorial/)
 Apresentação 1 - Narrativas/
