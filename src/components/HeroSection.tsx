@@ -48,10 +48,6 @@ export function HeroSection({ storyCount }: HeroSectionProps) {
       {/* Bloco central */}
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col justify-end px-5 pt-10 pb-8 sm:px-8 sm:pb-12">
         <div className="max-w-3xl">
-          <p className="hero-decoration mb-3 inline-flex items-center gap-2 rounded-sm bg-[#FE2F03] px-2.5 py-1 text-xs font-semibold tracking-wide text-white uppercase">
-            Narrativa transmídia · ao vivo
-          </p>
-
           <h1 className="hero-lead font-display text-[clamp(2.55rem,11vw,5.4rem)] leading-[0.94] font-bold text-[#D7DC04]">
             {SITE_CONTENT.title}
           </h1>
