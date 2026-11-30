@@ -25,23 +25,23 @@ export function MediaSection() {
       className="border-b border-black/15 bg-[#D7DC04] text-[#020202]"
     >
       <div className="mx-auto w-full max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
-        <div className="mb-8 flex items-center justify-between text-xs sm:text-sm">
+        <div className="mb-8 flex items-center justify-between border-b border-black/15 pb-3 text-xs sm:text-sm">
           <span className="font-display text-[#020202]">{SITE_CONTENT.brandLabel}</span>
-          <span className="font-display tabular-nums text-[#020202]">
+          <span className="editorial-index font-semibold text-black/80">
             {SITE_CONTENT.mediaSectionNumber}
           </span>
         </div>
 
         <h2
           id="midia-titulo"
-          className="font-display text-[clamp(2rem,7vw,3.2rem)] leading-[0.98] font-bold text-[#020202]"
+          className="font-display max-w-2xl text-[clamp(2rem,7vw,3.2rem)] leading-[0.98] font-bold text-[#020202]"
         >
           Uma história, diferentes formas de narrar.
         </h2>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid gap-5 lg:grid-cols-12">
           {/* Mesacast YouTube (Lite embed: só carrega iframe ao clicar) */}
-          <div className="overflow-hidden rounded-2xl border border-black/15 bg-[#020202] text-[#FAFAFA] lg:col-span-7">
+          <div className="flex flex-col overflow-hidden rounded-2xl border border-black/20 bg-[#020202] text-[#FAFAFA] lg:col-span-7">
             <div className="flex items-center justify-between border-b border-white/12 px-5 py-3.5">
               <div className="flex items-center gap-2.5">
                 <Tv className="h-4 w-4 text-[#D7DC04]" aria-hidden="true" />
@@ -80,7 +80,7 @@ export function MediaSection() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/45 p-4">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#D7DC04] text-[#020202] shadow-lg">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#D7DC04] text-[#020202]">
                       <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
                     </span>
                     <span className="rounded-full bg-black/80 px-3.5 py-1 text-xs font-medium text-white">
@@ -90,11 +90,19 @@ export function MediaSection() {
                 </button>
               )
             ) : (
-              <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 bg-[#0C0C0B] px-6 text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#D7DC04]/40 bg-[#D7DC04]/10 text-[#D7DC04]">
+              <div
+                className="flex aspect-video w-full flex-col items-center justify-center gap-3 px-6 text-center"
+                style={{
+                  backgroundColor: "#0B0B0A",
+                  backgroundImage:
+                    "radial-gradient(rgba(215, 220, 4, 0.14) 1px, transparent 1px)",
+                  backgroundSize: "18px 18px",
+                }}
+              >
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#D7DC04]/45 bg-[#020202] text-[#D7DC04]">
                   <Play className="ml-0.5 h-6 w-6" aria-hidden="true" />
                 </span>
-                <div>
+                <div className="rounded-xl bg-[#020202]/85 px-4 py-2.5 backdrop-blur-xs">
                   <p className="font-display text-lg text-[#FAFAFA]">
                     Mesacast no YouTube
                   </p>
@@ -105,29 +113,42 @@ export function MediaSection() {
               </div>
             )}
 
-            <p className="prose-measure px-5 py-4 text-sm leading-relaxed text-[#B3B3AA]">
+            <p className="prose-measure border-t border-white/10 px-5 py-4 text-sm leading-relaxed text-[#B3B3AA]">
               {SITE_CONTENT.mesacast.description}
             </p>
           </div>
 
           {/* Cartão do Documentário */}
-          <div className="flex flex-col justify-between rounded-2xl border border-black/15 bg-[#020202] p-6 text-[#FAFAFA] lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-2xl border border-black/20 bg-[#020202] p-6 text-[#FAFAFA] lg:col-span-5">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#FE2F03] px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase">
-                <Clapperboard className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Documentário</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#FE2F03] px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase">
+                  <Clapperboard className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Documentário</span>
+                </span>
+                <span className="text-xs font-medium text-[#B3B3AA]">02/12</span>
               </div>
 
               <h3 className="font-display mt-5 text-3xl leading-none font-bold text-[#FAFAFA] sm:text-4xl">
                 {SITE_CONTENT.documentary.title}
               </h3>
 
-              <p className="prose-measure mt-4 text-base leading-relaxed text-[#B3B3AA]">
+              <p className="prose-measure mt-4 text-base leading-relaxed text-[#C4C4BC]">
                 {SITE_CONTENT.documentary.description}
               </p>
+
+              <div className="mt-5 rounded-xl border border-white/10 bg-[#0C0C0B] p-4">
+                <p className="text-xs font-semibold tracking-wide text-[#D7DC04] uppercase">
+                  Não ficção · Primeira pessoa
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#B3B3AA]">
+                  &ldquo;Uma história real, contada a partir de quem a viveu — entre
+                  memórias familiares e o interior da Bahia.&rdquo;
+                </p>
+              </div>
             </div>
 
-            <div className="mt-8 border-t border-white/12 pt-5">
+            <div className="mt-6 border-t border-white/12 pt-5">
               {documentaryUrl ? (
                 <a
                   href={documentaryUrl}
@@ -148,7 +169,7 @@ export function MediaSection() {
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
-              <p className="mt-2.5 text-center text-xs text-[#84847c]">
+              <p className="mt-2.5 text-center text-xs text-[#B3B3AA]">
                 {documentaryUrl
                   ? "Abre o documentário em uma nova aba."
                   : "Disponível na estreia · 02/12"}

@@ -77,12 +77,31 @@ button,
   letter-spacing: -0.02em;
 }
 
+.editorial-index {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
 .prose-measure {
   max-width: 65ch;
+}
+
+.input-field {
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.input-field:focus-visible {
+  border-color: var(--accent-yellow);
+  box-shadow: 0 0 0 3px rgba(215, 220, 4, 0.18);
+  outline: none;
 }
 
 /* Feedback tátil imediato ao toque/clique */
@@ -131,14 +150,15 @@ button,
   transition: transform 350ms var(--ease-out);
 }
 
-/* Eased gradient no hero para transição suave sem borda marcada */
+/* Eased gradient no hero para manter rostos nítidos no topo e contraste AAA na base */
 .hero-eased-gradient {
   background: linear-gradient(
     to bottom,
-    rgba(2, 2, 2, 0.88) 0%,
-    rgba(2, 2, 2, 0.68) 28%,
-    rgba(2, 2, 2, 0.72) 55%,
-    rgba(2, 2, 2, 0.92) 82%,
+    rgba(2, 2, 2, 0.58) 0%,
+    rgba(2, 2, 2, 0.22) 22%,
+    rgba(2, 2, 2, 0.42) 48%,
+    rgba(2, 2, 2, 0.86) 72%,
+    rgba(2, 2, 2, 0.97) 90%,
     #020202 100%
   );
 }

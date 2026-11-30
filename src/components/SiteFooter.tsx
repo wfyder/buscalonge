@@ -19,20 +19,23 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs">
+          <nav
+            aria-label="Acesso da equipe"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#84847c]"
+          >
             <Link
               href="/telao"
-              className="pressable hover-ghost inline-flex min-h-[40px] items-center rounded-lg border border-white/12 px-3.5 py-2 text-[#B3B3AA]"
+              className="pressable inline-flex min-h-[40px] items-center underline-offset-4 transition-colors duration-150 hover:text-[#FAFAFA] hover:underline"
             >
               Modo Telão
             </Link>
             <Link
               href="/admin"
-              className="pressable hover-ghost inline-flex min-h-[40px] items-center rounded-lg border border-white/12 px-3.5 py-2 text-[#B3B3AA]"
+              className="pressable inline-flex min-h-[40px] items-center underline-offset-4 transition-colors duration-150 hover:text-[#FAFAFA] hover:underline"
             >
               Moderação e QR Codes
             </Link>
-          </div>
+          </nav>
         </div>
       </div>
     </footer>

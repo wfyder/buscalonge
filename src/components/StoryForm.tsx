@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, HeartHandshake, Send, Sparkles } from "lucide-react";
+import { Check, CheckCircle2, HeartHandshake, Send, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { SITE_CONTENT } from "@/config/site-content";
 import type { RelationType, Story } from "@/lib/types";
@@ -110,9 +110,9 @@ export function StoryForm({ origin, onSubmitted }: StoryFormProps) {
       className="border-b border-white/12 bg-[#0C0C0B]"
     >
       <div className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-        <div className="mb-3 flex items-center justify-between text-xs sm:text-sm">
+        <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3 text-xs sm:text-sm">
           <span className="font-display text-[#D7DC04]">{SITE_CONTENT.brandLabel}</span>
-          <span className="font-display tabular-nums text-[#B3B3AA]">
+          <span className="editorial-index font-semibold text-[#B3B3AA]">
             {SITE_CONTENT.formSectionNumber}
           </span>
         </div>
@@ -202,7 +202,7 @@ export function StoryForm({ origin, onSubmitted }: StoryFormProps) {
                       type="button"
                       onClick={() => setRelationType(option.value)}
                       aria-pressed={selected}
-                      className={`pressable hover-ghost flex min-h-[64px] flex-col items-start justify-center rounded-2xl border p-4 text-left ${accentClass}`}
+                      className={`pressable hover-ghost flex min-h-[68px] flex-col items-start justify-center rounded-2xl border p-4 text-left ${accentClass}`}
                     >
                       <span className="flex w-full items-center justify-between gap-2 text-base font-semibold">
                         <span>{option.label}</span>
@@ -252,7 +252,7 @@ export function StoryForm({ origin, onSubmitted }: StoryFormProps) {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder={SITE_CONTENT.form.storyPlaceholder}
-                className="mt-2.5 w-full rounded-2xl border border-white/15 bg-[#131311] p-4 text-base leading-relaxed text-[#FAFAFA] placeholder:text-[#84847c] focus:border-[#D7DC04] focus:outline-none"
+                className="input-field mt-2.5 w-full rounded-2xl border border-white/15 bg-[#131311] p-4 text-base leading-relaxed text-[#FAFAFA] placeholder:text-[#84847c]"
               />
             </div>
 
@@ -279,7 +279,7 @@ export function StoryForm({ origin, onSubmitted }: StoryFormProps) {
                       ? "Será publicada como Anônimo"
                       : SITE_CONTENT.form.authorPlaceholder
                   }
-                  className="mt-2 min-h-[50px] w-full rounded-xl border border-white/15 bg-[#131311] px-4 text-base text-[#FAFAFA] placeholder:text-[#84847c] focus:border-[#D7DC04] focus:outline-none disabled:opacity-55"
+                  className="input-field mt-2 min-h-[50px] w-full rounded-xl border border-white/15 bg-[#131311] px-4 text-base text-[#FAFAFA] placeholder:text-[#84847c] disabled:opacity-55"
                 />
 
                 <label
@@ -291,8 +291,16 @@ export function StoryForm({ origin, onSubmitted }: StoryFormProps) {
                     type="checkbox"
                     checked={anonymous}
                     onChange={(e) => setAnonymous(e.target.checked)}
-                    className="h-5 w-5 rounded border-white/25 bg-[#131311] accent-[#D7DC04]"
+                    className="peer sr-only"
                   />
+                  <span
+                    aria-hidden="true"
+                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-white/30 bg-[#080807] transition-[background-color,border-color] duration-150 peer-checked:border-[#D7DC04] peer-checked:bg-[#D7DC04] peer-focus-visible:ring-2 peer-focus-visible:ring-[#D7DC04] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#0C0C0B]"
+                  >
+                    {anonymous && (
+                      <Check className="h-3.5 w-3.5 stroke-[3] text-[#020202]" />
+                    )}
+                  </span>
                   <span>{SITE_CONTENT.form.anonymousToggleLabel}</span>
                 </label>
               </div>
@@ -313,23 +321,35 @@ export function StoryForm({ origin, onSubmitted }: StoryFormProps) {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder={SITE_CONTENT.form.cityPlaceholder}
-                  className="mt-2 min-h-[50px] w-full rounded-xl border border-white/15 bg-[#131311] px-4 text-base text-[#FAFAFA] placeholder:text-[#84847c] focus:border-[#D7DC04] focus:outline-none"
+                  className="input-field mt-2 min-h-[50px] w-full rounded-xl border border-white/15 bg-[#131311] px-4 text-base text-[#FAFAFA] placeholder:text-[#84847c]"
                 />
               </div>
             </div>
 
-            {/* Checkbox obrigatório de autorização */}
+            {/* Checkbox obrigatório de autorização (dark customizado acessível) */}
             <label
               htmlFor="story-consent"
-              className="control-noselect flex min-h-[52px] cursor-pointer items-start gap-3 rounded-xl border border-white/12 bg-[#131311] p-4"
+              className={`control-noselect flex min-h-[54px] cursor-pointer items-center gap-3.5 rounded-xl border p-4 transition-[border-color,background-color] duration-150 ${
+                consent
+                  ? "border-[#D7DC04]/45 bg-[#D7DC04]/8"
+                  : "border-white/12 bg-[#131311]"
+              }`}
             >
               <input
                 id="story-consent"
                 type="checkbox"
                 checked={consent}
                 onChange={(e) => setConsent(e.target.checked)}
-                className="mt-0.5 h-5 w-5 shrink-0 rounded border-white/30 bg-[#020202] accent-[#D7DC04]"
+                className="peer sr-only"
               />
+              <span
+                aria-hidden="true"
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-white/30 bg-[#080807] transition-[background-color,border-color] duration-150 peer-checked:border-[#D7DC04] peer-checked:bg-[#D7DC04] peer-focus-visible:ring-2 peer-focus-visible:ring-[#D7DC04] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#0C0C0B]"
+              >
+                {consent && (
+                  <Check className="h-3.5 w-3.5 stroke-[3] text-[#020202]" />
+                )}
+              </span>
               <span className="text-sm leading-snug text-[#FAFAFA] sm:text-base">
                 {SITE_CONTENT.form.consentLabel}{" "}
                 <span className="text-[#D7DC04]">*</span>

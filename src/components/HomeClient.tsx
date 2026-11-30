@@ -143,7 +143,7 @@ export function HomeClient({ initialStories, origin }: HomeClientProps) {
   return (
     <div className="min-h-[100svh] bg-[#020202]">
       <VisitTracker origin={origin} />
-      <HeroSection storyCount={stories.length} />
+      <HeroSection />
       <main>
         <AboutSection />
         <EditorialGallery />

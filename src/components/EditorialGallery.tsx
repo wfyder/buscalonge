@@ -78,6 +78,7 @@ export function EditorialGallery() {
 
   const lightboxPhoto =
     lightboxIndex !== null ? EDITORIAL_PHOTOS[lightboxIndex] : null;
+  const mobileProgress = (activeIndex + 1) / EDITORIAL_PHOTOS.length;
 
   return (
     <section
@@ -86,9 +87,9 @@ export function EditorialGallery() {
       className="border-b border-white/12 bg-[#020202]"
     >
       <div className="mx-auto w-full max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
-        <div className="mb-3 flex items-center justify-between text-xs sm:text-sm">
+        <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3 text-xs sm:text-sm">
           <span className="font-display text-[#D7DC04]">{SITE_CONTENT.brandLabel}</span>
-          <span className="font-display tabular-nums text-[#B3B3AA]">
+          <span className="editorial-index font-semibold text-[#B3B3AA]">
             {SITE_CONTENT.editorialSectionNumber}
           </span>
         </div>
@@ -108,7 +109,7 @@ export function EditorialGallery() {
 
           {/* Controle do carrossel no celular */}
           <div className="flex items-center gap-2 md:hidden">
-            <span className="font-display mr-1 text-sm text-[#D7DC04] tabular-nums">
+            <span className="editorial-index mr-1 text-xs font-semibold text-[#D7DC04]">
               {String(activeIndex + 1).padStart(2, "0")} /{" "}
               {String(EDITORIAL_PHOTOS.length).padStart(2, "0")}
             </span>
@@ -133,89 +134,80 @@ export function EditorialGallery() {
           </div>
         </div>
 
-        {/* Mobile: rail horizontal com scroll-snap nativo */}
+        {/* Mobile: rail horizontal limpo com scroll-snap nativo */}
         <div
           ref={railRef}
-          className="editorial-rail -mx-5 flex gap-3.5 overflow-x-auto px-5 pb-2 md:hidden"
+          className="editorial-rail -mx-5 flex gap-3 overflow-x-auto px-5 pb-2 md:hidden"
         >
           {EDITORIAL_PHOTOS.map((photo, index) => (
-            <figure
+            <button
               key={photo.id}
-              className="editorial-slide w-[82vw] max-w-[340px] shrink-0 overflow-hidden rounded-2xl border border-white/12 bg-[#131311]"
+              type="button"
+              onClick={() => setLightboxIndex(index)}
+              aria-label={`Ampliar foto ${index + 1} de ${EDITORIAL_PHOTOS.length}: ${photo.alt}`}
+              className="editorial-slide pressable relative aspect-[3/4] w-[78vw] max-w-[320px] shrink-0 overflow-hidden rounded-2xl border border-white/12 bg-[#0E0E0D] text-left"
             >
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(index)}
-                className="pressable group relative block aspect-[4/5] w-full overflow-hidden text-left"
-                aria-label={`Ampliar foto: ${photo.caption}`}
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="82vw"
-                  className="object-cover"
-                />
-                <span className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-[#D7DC04] backdrop-blur-sm">
-                  <Expand className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </button>
-              <figcaption className="p-3.5 text-sm leading-snug text-[#B3B3AA]">
-                {photo.caption}
-              </figcaption>
-            </figure>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="78vw"
+                className="object-cover object-center"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 via-black/25 to-transparent"
+              />
+              <span className="editorial-index absolute bottom-3 left-3 text-xs font-semibold text-white/90">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-[#D7DC04] backdrop-blur-sm">
+                <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </button>
           ))}
         </div>
 
-        {/* Desktop: grid editorial assimétrico */}
-        <div className="hidden gap-4 md:grid md:grid-cols-12">
-          {EDITORIAL_PHOTOS.map((photo, index) => {
-            const spanClass =
-              index === 0
-                ? "md:col-span-7 aspect-[16/10]"
-                : index === 1
-                  ? "md:col-span-5 aspect-[16/10]"
-                  : index === 6
-                    ? "md:col-span-6 aspect-[4/3]"
-                    : "md:col-span-3 aspect-[4/5]";
+        {/* Barra contínua de progresso mobile */}
+        <div
+          className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/12 md:hidden"
+          aria-hidden="true"
+        >
+          <div
+            className="h-full w-full origin-left rounded-full bg-[#D7DC04] transition-transform duration-200 ease-out"
+            style={{ transform: `scaleX(${mobileProgress})` }}
+          />
+        </div>
 
-            return (
-              <figure
-                key={photo.id}
-                className={`group overflow-hidden rounded-2xl border border-white/12 bg-[#131311] ${
-                  index === 0
-                    ? "md:col-span-7"
-                    : index === 1
-                      ? "md:col-span-5"
-                      : index >= 5
-                        ? "md:col-span-6"
-                        : "md:col-span-3"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setLightboxIndex(index)}
-                  className={`hover-card-photo pressable relative block w-full overflow-hidden text-left ${spanClass
-                    .replace(/md:col-span-\d+\s*/, "")}`}
-                  aria-label={`Ampliar foto: ${photo.caption}`}
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                  <span className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-[#D7DC04] opacity-90 backdrop-blur-sm">
-                    <Expand className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </button>
-                <figcaption className="p-3.5 text-sm leading-snug text-[#B3B3AA]">
-                  {photo.caption}
-                </figcaption>
-              </figure>
-            );
-          })}
+        {/* Desktop: grid 4x4 simétrico (16 fotos 3:4 sem buracos nem legendas competindo) */}
+        <div className="hidden gap-3.5 md:grid md:grid-cols-2 lg:grid-cols-4">
+          {EDITORIAL_PHOTOS.map((photo, index) => (
+            <button
+              key={photo.id}
+              type="button"
+              onClick={() => setLightboxIndex(index)}
+              aria-label={`Ampliar foto ${index + 1} de ${EDITORIAL_PHOTOS.length}: ${photo.alt}`}
+              className="hover-card-photo pressable group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E0D] text-left"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="object-cover object-center"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 via-black/25 to-transparent"
+              />
+              <span className="editorial-index absolute bottom-3 left-3.5 text-xs font-semibold text-white/90">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-[#D7DC04] opacity-90 backdrop-blur-sm">
+                <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </button>
+          ))}
         </div>
       </div>
 
@@ -224,8 +216,8 @@ export function EditorialGallery() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={lightboxPhoto.caption}
-          className="fixed inset-0 z-50 flex h-[100dvh] items-center justify-center bg-black/90 p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] backdrop-blur-sm"
+          aria-label={lightboxPhoto.alt}
+          className="fixed inset-0 z-50 flex h-[100dvh] items-center justify-center bg-black/92 p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] backdrop-blur-sm"
           style={{ overscrollBehavior: "contain" }}
           onClick={() => setLightboxIndex(null)}
         >
@@ -234,7 +226,7 @@ export function EditorialGallery() {
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-              <span className="font-display text-sm text-[#D7DC04] tabular-nums">
+              <span className="editorial-index text-xs font-semibold text-[#D7DC04]">
                 {String(lightboxIndex + 1).padStart(2, "0")} /{" "}
                 {String(EDITORIAL_PHOTOS.length).padStart(2, "0")}
               </span>
@@ -248,7 +240,7 @@ export function EditorialGallery() {
               </button>
             </div>
 
-            <div className="relative h-[58dvh] w-full bg-black">
+            <div className="relative h-[66dvh] w-full bg-black">
               <Image
                 src={lightboxPhoto.src}
                 alt={lightboxPhoto.alt}
@@ -258,8 +250,8 @@ export function EditorialGallery() {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3.5">
-              <p className="text-sm leading-snug text-[#FAFAFA]">
+            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3">
+              <p className="text-sm leading-snug text-[#B3B3AA]">
                 {lightboxPhoto.caption}
               </p>
               <div className="flex shrink-0 items-center gap-2">
