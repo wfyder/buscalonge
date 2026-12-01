@@ -23,9 +23,18 @@ export const SITE_CONTENT = {
   mediaSectionNumber: "03 / 05",
   mesacast: {
     title: "Mesacast",
+    episodeTitle: "Episódio 01 — Luísa",
     description:
-      "Conversa aberta com a equipe e convidados sobre memória, território e os bastidores das histórias de família.",
-    // Cole aqui o link completo do YouTube quando estiver publicado (ex.: "https://www.youtube.com/watch?v=...")
+      "Conversa aberta sobre memória, território e os bastidores das histórias de família.",
+    audioUrl: "/audio/podcast-luisa.mp3",
+    durationSeconds: 1070,
+    waveform: [
+      0.74, 0.6, 0.71, 0.62, 0.83, 0.61, 0.65, 0.67, 0.58, 0.67, 0.66, 0.89,
+      0.76, 0.77, 0.8, 0.67, 0.71, 0.82, 0.73, 0.55, 0.67, 0.62, 0.57, 0.62,
+      0.8, 0.63, 0.6, 0.63, 0.62, 0.64, 0.66, 0.65, 0.52, 0.72, 0.79, 0.75,
+      0.78, 0.75, 0.8, 1, 0.75, 0.68, 0.75, 0.6, 0.53, 0.67, 0.58, 0.6,
+    ],
+    // Cole aqui o link completo do YouTube se publicar versão em vídeo (ex.: "https://www.youtube.com/watch?v=...")
     youtubeUrl: "",
   },
   documentary: {

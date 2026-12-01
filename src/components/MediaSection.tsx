@@ -1,16 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Clapperboard, ExternalLink, Play, Tv } from "lucide-react";
+import { Clapperboard, ExternalLink, Headphones, Play } from "lucide-react";
 import { toast } from "sonner";
 import { SITE_CONTENT } from "@/config/site-content";
 import { extractYoutubeId } from "@/lib/format";
+import { PodcastPlayer } from "./PodcastPlayer";
 
 export function MediaSection() {
   const [playerOpen, setPlayerOpen] = useState(false);
 
   const youtubeId = extractYoutubeId(SITE_CONTENT.mesacast.youtubeUrl);
   const documentaryUrl = SITE_CONTENT.documentary.url.trim();
+  const durationMinutes = Math.round(SITE_CONTENT.mesacast.durationSeconds / 60);
 
   const handleDocumentaryClick = () => {
     if (!documentaryUrl) {
@@ -40,78 +42,65 @@ export function MediaSection() {
         </h2>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-12">
-          {/* Mesacast YouTube (Lite embed: só carrega iframe ao clicar) */}
+          {/* Mesacast Podcast (+ YouTube opcional se configurado) */}
           <div className="flex flex-col overflow-hidden rounded-2xl border border-black/20 bg-[#020202] text-[#FAFAFA] lg:col-span-7">
             <div className="flex items-center justify-between border-b border-white/12 px-5 py-3.5">
               <div className="flex items-center gap-2.5">
-                <Tv className="h-4 w-4 text-[#D7DC04]" aria-hidden="true" />
+                <Headphones className="h-4 w-4 text-[#D7DC04]" aria-hidden="true" />
                 <span className="font-display text-lg font-bold text-[#D7DC04]">
                   MesaCast
                 </span>
               </div>
-              <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-xs text-[#B3B3AA]">
-                YouTube
+              <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-xs text-[#B3B3AA] tabular-nums">
+                {youtubeId ? "Áudio & YouTube" : `Áudio · ${durationMinutes} min`}
               </span>
             </div>
 
-            {youtubeId ? (
-              playerOpen ? (
-                <div className="aspect-video w-full bg-black">
-                  <iframe
-                    src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
-                    title="Mesacast — Buscar longe, lugares perto"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="h-full w-full border-0"
-                  />
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setPlayerOpen(true)}
-                  className="pressable group relative block aspect-video w-full overflow-hidden bg-[#0C0C0B] text-left"
-                  aria-label="Reproduzir vídeo do Mesacast no YouTube"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
-                    alt="Capa do Mesacast no YouTube"
-                    className="h-full w-full object-cover opacity-80"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/45 p-4">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#D7DC04] text-[#020202]">
-                      <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
-                    </span>
-                    <span className="rounded-full bg-black/80 px-3.5 py-1 text-xs font-medium text-white">
-                      Toque para assistir ao Mesacast
-                    </span>
+            {youtubeId && (
+              <div className="border-b border-white/10">
+                {playerOpen ? (
+                  <div className="aspect-video w-full bg-black">
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
+                      title="Mesacast — Buscar longe, lugares perto"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="h-full w-full border-0"
+                    />
                   </div>
-                </button>
-              )
-            ) : (
-              <div
-                className="flex aspect-video w-full flex-col items-center justify-center gap-3 px-6 text-center"
-                style={{
-                  backgroundColor: "#0B0B0A",
-                  backgroundImage:
-                    "radial-gradient(rgba(215, 220, 4, 0.14) 1px, transparent 1px)",
-                  backgroundSize: "18px 18px",
-                }}
-              >
-                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#D7DC04]/45 bg-[#020202] text-[#D7DC04]">
-                  <Play className="ml-0.5 h-6 w-6" aria-hidden="true" />
-                </span>
-                <div className="rounded-xl bg-[#020202]/85 px-4 py-2.5 backdrop-blur-xs">
-                  <p className="font-display text-lg text-[#FAFAFA]">
-                    Mesacast no YouTube
-                  </p>
-                  <p className="mt-1 max-w-[38ch] text-sm text-[#B3B3AA]">
-                    O episódio em vídeo entra aqui assim que o link oficial for publicado.
-                  </p>
-                </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setPlayerOpen(true)}
+                    className="pressable group relative block aspect-video w-full overflow-hidden bg-[#0C0C0B] text-left"
+                    aria-label="Reproduzir vídeo do Mesacast no YouTube"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
+                      alt="Capa do Mesacast no YouTube"
+                      className="h-full w-full object-cover opacity-80"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/45 p-4">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#D7DC04] text-[#020202]">
+                        <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
+                      </span>
+                      <span className="rounded-full bg-black/80 px-3.5 py-1 text-xs font-medium text-white">
+                        Toque para assistir ao Mesacast
+                      </span>
+                    </div>
+                  </button>
+                )}
               </div>
             )}
+
+            <PodcastPlayer
+              audioUrl={SITE_CONTENT.mesacast.audioUrl}
+              episodeTitle={SITE_CONTENT.mesacast.episodeTitle}
+              durationSeconds={SITE_CONTENT.mesacast.durationSeconds}
+              waveform={SITE_CONTENT.mesacast.waveform}
+            />
 
             <p className="prose-measure border-t border-white/10 px-5 py-4 text-sm leading-relaxed text-[#B3B3AA]">
               {SITE_CONTENT.mesacast.description}
