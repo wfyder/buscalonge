@@ -11,11 +11,11 @@ export function HeroSection() {
       <div className="pointer-events-none absolute inset-0">
         <Image
           src={SITE_CONTENT.heroBackgroundImage}
-          alt="Equipe Agência Encruza"
+          alt="Retrato de gerações de uma família diante do altar de casa"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_20%] opacity-80"
+          className="object-cover object-[center_32%] opacity-80"
         />
         <div className="hero-eased-gradient absolute inset-0" />
       </div>

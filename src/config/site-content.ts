@@ -6,7 +6,7 @@ export const SITE_CONTENT = {
   heroSubtitle: "Deixe aqui a sua história.",
   heroCtaPrimary: "Deixar minha história",
   heroCtaSecondary: "Ver mural ao vivo",
-  heroBackgroundImage: "/editorial/equipe-encruza.webp",
+  heroBackgroundImage: "/editorial/hero-familia.webp",
 
   aboutSectionNumber: "01 / 05",
   aboutHeadline: "Quão longe você já foi para poder estar perto?",
