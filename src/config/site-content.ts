@@ -42,7 +42,10 @@ export const SITE_CONTENT = {
     description:
       "Uma história real, contada em primeira pessoa a partir de quem viveu e preservou essas lembranças.",
     buttonLabel: "Assistir ao documentário",
-    // Cole aqui o link final do documentário quando estiver no ar
+    videoUrl: "/video/documentario.mp4",
+    posterUrl: "/video/documentario-poster.webp",
+    durationSeconds: 793,
+    // Link externo opcional (deixe vazio para reproduzir direto aqui no modal do site)
     url: "",
   },
 

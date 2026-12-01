@@ -9,6 +9,7 @@
     "lint": "next lint",
     "prepare:editorial": "node scripts/prepare-editorial.mjs",
     "prepare:podcast": "node scripts/prepare-podcast.mjs",
+    "prepare:documentary": "node scripts/prepare-documentary.mjs",
     "generate:qr": "node scripts/generate-qrcodes.mjs"
   },
   "dependencies": {

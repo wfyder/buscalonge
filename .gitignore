@@ -15,10 +15,12 @@ next-env.d.ts
 .env.*.local
 supabusca.txt
 
-# Raw presentation assets (converted assets live in public/editorial/ and public/audio/)
+# Raw presentation assets (converted assets live in public/editorial/, public/audio/ and public/video/)
 Apresentação 1 - Narrativas/
 fotos/
 *.wav
+*.mov
+*.MOV
 
 # OS / Debug
 .DS_Store
